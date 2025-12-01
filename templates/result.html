@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini DreamScript - Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 20px; }
+        h1, h3 { color: #333; }
+        div { margin-bottom: 20px; }
+        iframe { border: 1px solid #ccc; border-radius: 4px; }
+        textarea { width: 100%; border: 1px solid #ccc; border-radius: 4px; padding: 10px; font-family: monospace; }
+        a { color: #007bff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>Generated HTML</h1>
+    {% if debug_img %}
+    <div>
+        <h3>Debug Image</h3>
+        <img src="{{ debug_img }}" alt="Debug" style="border:1px solid black; border-radius: 4px;">
+    </div>
+    {% endif %}
+
+    <div>
+        <h3>HTML Output</h3>
+        <iframe srcdoc="{{ html_code|safe }}" style="border:1px solid gray; width: 100%; height: 600px;"></iframe>
+    </div>
+
+    <div>
+        <h3>Raw HTML Code</h3>
+        <textarea rows="20" cols="80" readonly>{{ raw_html }}</textarea>
+    </div>
+
+    {% if download_path %}
+    <div>
+        <a href="{{ url_for('download', filename=download_path) }}">Download HTML File</a>
+    </div>
+    {% endif %}
+
+    <div>
+        <a href="{{ url_for('index') }}">Upload Another Sketch</a>
+    </div>
+</body>
+</html>

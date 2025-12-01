@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini DreamScript - Upload Sketch</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 20px; }
+        h1 { color: #333; }
+        form { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input[type="file"] { margin-bottom: 10px; }
+        button { background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+    <h1>Upload Your Sketch</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="sketch" accept="image/*" required>
+        <button type="submit">Generate HTML</button>
+    </form>
+</body>
+</html>
